@@ -1,0 +1,288 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/guijheel/devguard-cli/main/schema/config.schema.json",
+  "title": "DevGuard configuration",
+  "description": "Configuration for the DevGuard CLI (devguard scan).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "URL of this schema, for editor autocomplete."
+    },
+    "framework": {
+      "type": "string",
+      "enum": ["auto", "react", "next", "expo", "node"],
+      "default": "auto",
+      "description": "Framework used for detection. \"auto\" detects it from package.json; any other value asserts the framework and fails when the project does not declare it."
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["info", "warning", "error"],
+      "default": "info",
+      "description": "Minimum severity reported and used for findings."
+    },
+    "ignore": {
+      "type": "array",
+      "description": "Glob patterns, relative to the project root, excluded before analysis. Ignoring source files disables unused-dependency, because usage cannot be established then.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "ignoreRules": {
+      "type": "array",
+      "description": "Rule ids to skip entirely.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "missing-dependency",
+          "unresolved-import",
+          "unused-dependency",
+          "duplicate-dependency",
+          "oversized-dependency",
+          "computed-dynamic-import",
+          "unused-script",
+          "typescript-strict-disabled",
+          "typescript-missing-tsconfig",
+          "typescript-unresolved-paths",
+          "typescript-legacy-module-resolution",
+          "missing-package-metadata"
+        ]
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Per-rule settings: enable or disable a rule, override its severity, set options.",
+      "properties": {
+        "missing-dependency": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Settings for the \"missing-dependency\" rule.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Set to false to skip this rule entirely."
+            },
+            "severity": {
+              "type": "string",
+              "enum": ["info", "warning", "error"],
+              "description": "Report findings of this rule with this severity instead of the default."
+            }
+          }
+        },
+        "unresolved-import": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Settings for the \"unresolved-import\" rule.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Set to false to skip this rule entirely."
+            },
+            "severity": {
+              "type": "string",
+              "enum": ["info", "warning", "error"],
+              "description": "Report findings of this rule with this severity instead of the default."
+            }
+          }
+        },
+        "unused-dependency": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Settings for the \"unused-dependency\" rule.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Set to false to skip this rule entirely."
+            },
+            "severity": {
+              "type": "string",
+              "enum": ["info", "warning", "error"],
+              "description": "Report findings of this rule with this severity instead of the default."
+            },
+            "options": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Rule-specific options for \"unused-dependency\".",
+              "properties": {
+                "ignore": {
+                  "type": "array",
+                  "description": "Package names to treat as used, e.g. \"pino-pretty\" or \"@scope/*\". Exact names or a trailing \"/*\" wildcard.",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true,
+                  "default": []
+                }
+              }
+            }
+          }
+        },
+        "duplicate-dependency": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Settings for the \"duplicate-dependency\" rule.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Set to false to skip this rule entirely."
+            },
+            "severity": {
+              "type": "string",
+              "enum": ["info", "warning", "error"],
+              "description": "Report findings of this rule with this severity instead of the default."
+            }
+          }
+        },
+        "oversized-dependency": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Settings for the \"oversized-dependency\" rule.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Set to false to skip this rule entirely."
+            },
+            "severity": {
+              "type": "string",
+              "enum": ["info", "warning", "error"],
+              "description": "Report findings of this rule with this severity instead of the default."
+            },
+            "options": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Rule-specific options for \"oversized-dependency\".",
+              "properties": {
+                "thresholdBytes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1073741824,
+                  "description": "Report installed dependencies larger than this many bytes. Default: 5 MiB."
+                }
+              }
+            }
+          }
+        },
+        "computed-dynamic-import": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Settings for the \"computed-dynamic-import\" rule.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Set to false to skip this rule entirely."
+            },
+            "severity": {
+              "type": "string",
+              "enum": ["info", "warning", "error"],
+              "description": "Report findings of this rule with this severity instead of the default."
+            }
+          }
+        },
+        "unused-script": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Settings for the \"unused-script\" rule.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Set to false to skip this rule entirely."
+            },
+            "severity": {
+              "type": "string",
+              "enum": ["info", "warning", "error"],
+              "description": "Report findings of this rule with this severity instead of the default."
+            }
+          }
+        },
+        "typescript-strict-disabled": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Settings for the \"typescript-strict-disabled\" rule.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Set to false to skip this rule entirely."
+            },
+            "severity": {
+              "type": "string",
+              "enum": ["info", "warning", "error"],
+              "description": "Report findings of this rule with this severity instead of the default."
+            }
+          }
+        },
+        "typescript-missing-tsconfig": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Settings for the \"typescript-missing-tsconfig\" rule.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Set to false to skip this rule entirely."
+            },
+            "severity": {
+              "type": "string",
+              "enum": ["info", "warning", "error"],
+              "description": "Report findings of this rule with this severity instead of the default."
+            }
+          }
+        },
+        "typescript-unresolved-paths": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Settings for the \"typescript-unresolved-paths\" rule.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Set to false to skip this rule entirely."
+            },
+            "severity": {
+              "type": "string",
+              "enum": ["info", "warning", "error"],
+              "description": "Report findings of this rule with this severity instead of the default."
+            }
+          }
+        },
+        "typescript-legacy-module-resolution": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Settings for the \"typescript-legacy-module-resolution\" rule.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Set to false to skip this rule entirely."
+            },
+            "severity": {
+              "type": "string",
+              "enum": ["info", "warning", "error"],
+              "description": "Report findings of this rule with this severity instead of the default."
+            }
+          }
+        },
+        "missing-package-metadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Settings for the \"missing-package-metadata\" rule.",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Set to false to skip this rule entirely."
+            },
+            "severity": {
+              "type": "string",
+              "enum": ["info", "warning", "error"],
+              "description": "Report findings of this rule with this severity instead of the default."
+            }
+          }
+        }
+      }
+    }
+  }
+}

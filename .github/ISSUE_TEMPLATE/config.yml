@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/guijheel/devguard-cli/security/advisories/new
+    about: Please report vulnerabilities privately instead of opening a public issue.
+  - name: Read the rule reference
+    url: https://github.com/guijheel/devguard-cli/blob/main/docs/RULES.md
+    about: Each rule documents what it detects, how it decides and where it can be wrong.

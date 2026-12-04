@@ -1,0 +1,19 @@
+{
+  "name": "dynamic-imports-fixture",
+  "private": true,
+  "description": "Fixture: literal and computed dynamic imports.",
+  "license": "MIT",
+  "keywords": [
+    "fixture"
+  ],
+  "repository": "https://example.com/dynamic-imports.git",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+.vitest
+tests/fixtures/**/node_modules
+tests/fixtures/**/dist

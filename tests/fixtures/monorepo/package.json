@@ -1,0 +1,16 @@
+{
+  "name": "monorepo-fixture",
+  "private": true,
+  "description": "Fixture: a pnpm workspace with two packages.",
+  "license": "MIT",
+  "keywords": [
+    "fixture",
+    "monorepo"
+  ],
+  "repository": "https://example.com/monorepo-fixture.git",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test"
+  }
+}

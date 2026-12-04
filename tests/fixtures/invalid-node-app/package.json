@@ -1,0 +1,18 @@
+{
+  "name": "invalid-node-app",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "deploy:docs": "node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "lodash": "^4.17.21",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "left-pad": "^1.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

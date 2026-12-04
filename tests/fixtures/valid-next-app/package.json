@@ -1,0 +1,31 @@
+{
+  "name": "valid-next-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fixture: a Next.js project that DevGuard should report no issues for.",
+  "license": "MIT",
+  "keywords": [
+    "fixture",
+    "next"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://example.com/valid-next-app.git"
+  },
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.13.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
